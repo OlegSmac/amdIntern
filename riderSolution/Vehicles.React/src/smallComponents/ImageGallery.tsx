@@ -36,6 +36,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
             cursor: 'pointer',
             outline: 'none',
             transform: 'translateY(-50%)',
+            color: 'black'
           }}
           aria-label="Previous Image"
         >
@@ -67,6 +68,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
             cursor: 'pointer',
             outline: 'none',
             transform: 'translateY(-50%)',
+            color: 'black'
           }}
           aria-label="Next Image"
         >

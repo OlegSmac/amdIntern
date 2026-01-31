@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Net.Http.Headers;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
@@ -80,6 +81,13 @@ public class Program
         builder.Services.AddScoped<RegistrationHandlerFactory>();
         builder.Services.AddScoped<RegistrationService>();
         builder.Services.AddScoped<IdentityService>();
+        builder.Services.AddScoped<PricePredictionService>();
+        
+        builder.Services.AddHttpClient("MlApi", client =>
+        {
+            client.BaseAddress = new Uri(builder.Configuration["MlApi:BaseUrl"]!);
+            client.Timeout = TimeSpan.FromSeconds(300);
+        });
         
         builder.Services.Configure<MinioSettings>(options =>
         {
@@ -108,6 +116,7 @@ public class Program
             .AddNewtonsoftJson(options =>
             {
                 options.SerializerSettings.TypeNameHandling = TypeNameHandling.None;
+                options.SerializerSettings.ContractResolver = new Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver();
             });
 
         builder.Services.AddEndpointsApiExplorer();

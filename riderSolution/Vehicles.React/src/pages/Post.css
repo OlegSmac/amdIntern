@@ -29,6 +29,13 @@
   color: #000000;
 }
 
+.predicted-price {
+  margin-top: 0px;
+  font-size: 12px;
+  font-weight: normal;
+  color: #2c7be5;
+}
+
 .vehicle-name {
     text-align: center;
     font-size: 2.5rem;
@@ -64,8 +71,6 @@
     font-size: 1rem;
     color: var(--description-color);
     text-indent: 2em;
-    /* margin-top: 5px;
-    margin-bottom: 22px; */
 }
 
 .vehicle-properties h2,
@@ -78,7 +83,6 @@
 .vehicle-properties strong {
     width: 150px;
     display: inline-block;
-    color: #333;
 }
 
 .vehicle-table {
@@ -86,6 +90,7 @@
   border-collapse: collapse;
   margin-top: 10px;
   font-size: 0.95rem;
+  color: #333;
 }
 
 .vehicle-table td {

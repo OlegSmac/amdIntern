@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Vehicles.API.Contracts.DTOs.Posts;
+using Vehicles.API.Contracts.DTOs.PricePrediction;
 using Vehicles.API.Contracts.Requests.Posts;
 using Vehicles.API.Extensions;
 using Vehicles.API.Models.Factories;
@@ -18,13 +19,17 @@ namespace Vehicles.API.Controllers;
 [Route("api/posts")]
 public class PostsController : ControllerBase
 {
+    private readonly ILogger<PostsController> _logger;
     private readonly IMediator _mediator;
     private readonly IMapper _mapper;
+    private readonly PricePredictionService _pricePredictionService;
 
-    public PostsController(IMediator mediator, IMapper mapper)
+    public PostsController(ILogger<PostsController> logger, IMediator mediator, IMapper mapper, PricePredictionService pricePredictionService)
     {
+        _logger = logger;
         _mediator = mediator;
         _mapper = mapper;
+        _pricePredictionService = pricePredictionService;
     }
 
     
@@ -116,4 +121,19 @@ public class PostsController : ControllerBase
 
         return Ok(true);
     }
+    
+    [HttpPost("predict")]
+    public async Task<ActionResult<double>> Predict([FromBody] PredictRequestDTO request, CancellationToken ct)
+    {
+        try
+        {
+            var result = await _pricePredictionService.PredictAsync(request, ct);
+            return Ok(result.PredictedPriceEur);
+        }
+        catch (HttpRequestException ex)
+        {
+            return StatusCode(502, ex.Message);
+        }
+    }
+
 }
