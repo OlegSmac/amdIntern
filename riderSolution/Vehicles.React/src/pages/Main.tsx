@@ -98,7 +98,7 @@ const Main = () => {
                             variant="h1"
                             sx={{
                                 color: 'text.primary',
-                                fontSize: '2.3rem',
+                                fontSize: '2.2rem',
                                 fontWeight: 'bold',
                                 mt: '14px',
                             }}

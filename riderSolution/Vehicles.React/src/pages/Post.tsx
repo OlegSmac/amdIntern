@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import FullVehicleData, { type Vehicle } from '../smallComponents/FullVehicleData';
 import axios, { axiosPrivate } from '../api/axios';
 import ImageGallery from '../smallComponents/ImageGallery';
@@ -29,6 +29,18 @@ export type Post = {
     vehicle: Vehicle;
 }
 
+type PredictRequest = {
+  brand: string;
+  model: string;
+  year: number;
+  power_ps: number;
+  transmission_type: string;
+  fuel_type: string;
+  fuel_consumption_l_100km: string;
+  mileage_in_km: number;
+  engine_volume: number;
+};
+
 const Post = () => {
     const [favoriteCounter, setFavoriteCounter] = useState(0);
     const { id } = useParams<{ id: string }>();
@@ -44,6 +56,9 @@ const Post = () => {
     const [isFavorite, setIsFavorite] = useState<boolean>(false);
 
     const [showEmailForm, setShowEmailForm] = useState(false);
+
+    const didPredict = useRef(false);
+    const [predictedPrice, setPredictedPrice] = useState<number | null>(null);
 
     useEffect(() => {
         const fetchRole = async () => {
@@ -80,6 +95,37 @@ const Post = () => {
 
         fetchPost();
     }, []);
+
+    useEffect(() => {
+        const fetchPredictedPrice = async () => {
+            if (!post?.vehicle || didPredict.current) return;
+            didPredict.current = true;
+
+            try {
+                const vehicle = post.vehicle;
+
+                const carData: PredictRequest = {
+                    brand: vehicle.brand,
+                    model: vehicle.model,
+                    year: vehicle.year,
+                    power_ps: vehicle.enginePower ?? 0, 
+                    transmission_type: vehicle.transmissionType ?? "manual",
+                    fuel_type: vehicle.fuelType ?? "",
+                    fuel_consumption_l_100km: String(vehicle.fuelConsumption ?? "0") + " l/100 km",
+                    mileage_in_km: vehicle.mileage ?? 0,
+                    engine_volume: vehicle.engineVolume ?? 0
+                };
+
+                const response = await axiosPrivate.post<number>('api/posts/predict', carData);
+                setPredictedPrice(response.data);
+            } catch (err) {
+                console.error('Error fetching predicted price:', err);
+                setError('Failed to load predicted price.');
+            }
+        };
+
+        fetchPredictedPrice();
+    }, [post]);
 
     useEffect(() => {
         const checkFavoriteStatus = async () => {
@@ -166,14 +212,21 @@ const Post = () => {
         <section className="post-page">
             <div className="publish-price-line">
                 <p className="published-date">Published: {new Date(post.date).toLocaleDateString()}</p>
-                <div className="price-box">{post.price} €</div>
+                <div className="price-box">
+                    {post.price} €
+                    {predictedPrice !== null && (
+                        <div className="predicted-price">
+                            Est. market price: {Math.round(predictedPrice)} €
+                        </div>
+                    )}
+                </div>
             </div>
 
             <h1 className="vehicle-name">{post.title}</h1>
             <hr />
 
             <div className="post-content">
-                <div style={{ minWidth: '1200px' }} >
+                <div style={{ minWidth: '100%', color: 'var(--text-color)' }} >
                     <h2>Description</h2>
                     <p className="description"> 
                         {post.body}
