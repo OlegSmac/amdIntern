@@ -1,5 +1,5 @@
-import React, { type FC } from 'react';
-import { Box, Typography, Card, CardMedia, CardContent, Button } from '@mui/material';
+import { type FC } from 'react';
+import { Box, Typography, Card, CardMedia, CardContent } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import { Link } from 'react-router-dom';
 import type { Post } from '../pages/Post';

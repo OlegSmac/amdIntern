@@ -42,7 +42,7 @@ const AddModel = () => {
         console.log("Submit:", form);
 
         try {
-            const res = axiosPrivate.post("api/notifications/sendAdminNotification", form);
+            axiosPrivate.post("api/notifications/sendAdminNotification", form);
         } catch (err) {
             console.log(err);
         }

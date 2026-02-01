@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Box, Button, Typography } from '@mui/material';
 import axiosInstance from '../api/axios';
 import type { Post } from '../pages/Post';

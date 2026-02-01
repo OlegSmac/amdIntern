@@ -16,7 +16,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { Link } from 'react-router-dom';
-import axiosInstance, { axiosPrivate } from '../api/axios';
+import { axiosPrivate } from '../api/axios';
 
 interface PostsListProps {
     posts: Post[];

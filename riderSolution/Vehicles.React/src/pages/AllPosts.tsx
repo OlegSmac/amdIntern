@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { axiosPrivate } from '../api/axios';
 import type { Post } from './Post';
 import PostsList from '../smallComponents/PostsList';

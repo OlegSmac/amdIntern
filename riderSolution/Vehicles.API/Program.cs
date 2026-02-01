@@ -138,17 +138,12 @@ public class Program
         });
 
         app.UseMiddleware<ExceptionHandlingMiddleware>();
-
-        if (app.Environment.IsDevelopment())
-        {
-            app.UseDeveloperExceptionPage();
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
-        else
-        {
-            app.UseExceptionHandler("/error");
-        }
+        
+        app.UseDeveloperExceptionPage();
+        app.UseSwagger();
+        app.UseSwaggerUI();
+    
+        //app.UseExceptionHandler("/error");
 
         app.UseHttpsRedirection();
         app.UseCors();

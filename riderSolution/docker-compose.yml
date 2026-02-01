@@ -1,0 +1,69 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: vehicles-sqlserver
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "olegandilie100S&"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    networks:
+      - appnet
+
+  minio:
+    image: quay.io/minio/minio:latest
+    container_name: vehicles-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: "oleg"
+      MINIO_ROOT_PASSWORD: "password"
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"  # S3 API
+      - "9001:9001"  # MinIO Console
+    networks:
+      - appnet
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vehicles-api
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ASPNETCORE_URLS: "http://0.0.0.0:8080"
+
+      # Внутри docker-сети MinIO доступен по имени сервиса
+      MINIO_ENDPOINT: "http://minio:9000"
+    depends_on:
+      - db
+      - minio
+    ports:
+      - "5078:8080"
+    networks:
+      - appnet
+
+  frontend:
+    build:
+      context: ./Vehicles.React
+      dockerfile: Dockerfile
+    container_name: vehicles-frontend
+    restart: unless-stopped
+    ports:
+      - "3001:80"
+    networks:
+      - appnet
+
+volumes:
+  mssql_data:
+  minio_data:
+
+networks:
+  appnet:
+

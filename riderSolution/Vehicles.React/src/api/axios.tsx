@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-export const BASE_URL = 'http://localhost:5078';
-export const MINIO_URL = 'http://localhost:9000/images/';
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+export const MINIO_URL = import.meta.env.VITE_MINIO_URL;
 
 const axiosInstance = axios.create({
     baseURL: BASE_URL

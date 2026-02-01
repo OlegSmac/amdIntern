@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, Card, CardContent, CardMedia, Grid, Typography } from '@mui/material';
 import type { Post } from '../pages/Post';
 import { axiosPrivate } from '../api/axios';

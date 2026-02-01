@@ -195,7 +195,7 @@ const CreatePost = () => {
         console.log("Submit:", form);
         
         try {
-            const res = await axiosPrivate.post("api/posts", form);
+            await axiosPrivate.post("api/posts", form);
             navigate("/managePosts");
 
         } catch (err : any) {

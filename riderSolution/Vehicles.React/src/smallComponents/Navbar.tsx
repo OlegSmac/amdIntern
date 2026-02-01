@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type SyntheticEvent } from 'react'
+import { useEffect, useState, type SyntheticEvent } from 'react'
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -56,6 +56,7 @@ const Navbar = () => {
 
     const handleChangeTab = (event: SyntheticEvent, newValue: number) => {
         setTabValue(newValue);
+        console.log(event);
         
         if (newValue === 0) return;
         else if (newValue === 1) navigate('/allPosts');

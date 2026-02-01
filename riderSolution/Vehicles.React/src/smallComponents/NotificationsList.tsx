@@ -1,7 +1,7 @@
 import { Box, Button, Link, Paper, Typography } from "@mui/material";
 import { useState, type FC } from "react";
 import type { Notification } from "../pages/Notifications";
-import axios, { axiosPrivate } from "../api/axios";
+import { axiosPrivate } from "../api/axios";
 
 interface PropsNotificationsList {
     notifications: Notification[];

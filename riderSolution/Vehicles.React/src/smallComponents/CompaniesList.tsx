@@ -1,7 +1,7 @@
 import { Box, Button, Divider, Paper, Typography } from "@mui/material";
 import type { Company } from "../pages/Post";
 import { useEffect, useState, type FC } from "react";
-import axiosInstance, { axiosPrivate } from "../api/axios";
+import { axiosPrivate } from "../api/axios";
 import axios from "../api/axios";
 import SendEmailForm from "./SendEmailForm";
 
