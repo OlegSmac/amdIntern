@@ -71,7 +71,7 @@ const Register = () => {
             mt={11} 
             sx={{p: 4, border: 1, borderRadius: 1, backgroundColor: '#f1f1f1'}}
         >
-            <Typography variant="h5" mb={2}>Register</Typography>
+            <Typography variant="h5" mb={2} sx={{ color: 'text.primary' }}>Register</Typography>
             <form onSubmit={formik.handleSubmit}>
                 
                 <Select

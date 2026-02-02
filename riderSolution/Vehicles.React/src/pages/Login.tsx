@@ -62,7 +62,7 @@ const Login = () => {
                 mx="auto" 
                 sx={{p: 5, border: 1, borderRadius: 1, backgroundColor: '#f1f1f1'}}
             >
-                <Typography variant="h5" mb={2}>Login</Typography>
+                <Typography variant="h5" mb={2} sx={{ color: 'text.primary' }}>Login</Typography>
                 <form onSubmit={formik.handleSubmit}>
                     <TextField
                         fullWidth
@@ -94,7 +94,7 @@ const Login = () => {
                         fullWidth 
                         variant="contained" 
                         color="primary" 
-                        sx={{mt: 5, height: 40, color: 'black' }}
+                        sx={{mt: 5, height: 40}}
                         type="submit"
                     >
                         Login

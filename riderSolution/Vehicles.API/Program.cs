@@ -41,6 +41,13 @@ public class Program
         ConfigureServices(builder); 
 
         var app = builder.Build();
+        
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<VehiclesDbContext>();
+            db.Database.Migrate();
+        }
+        
         Configure(app);
         app.Run();
     }
@@ -101,7 +108,7 @@ public class Program
         {
             options.AddDefaultPolicy(policy =>
             {
-                policy.WithOrigins("http://localhost:5173")
+                policy.WithOrigins("http://localhost:5173", "http://209.250.235.231:3001", "http://209.250.235.231")
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials();
@@ -145,7 +152,11 @@ public class Program
     
         //app.UseExceptionHandler("/error");
 
-        app.UseHttpsRedirection();
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseHttpsRedirection();
+        }
+        
         app.UseCors();
         
         app.UseAuthentication(); 
