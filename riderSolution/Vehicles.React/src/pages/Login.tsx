@@ -94,7 +94,7 @@ const Login = () => {
                         fullWidth 
                         variant="contained" 
                         color="primary" 
-                        sx={{mt: 5, height: 40}}
+                        sx={{mt: 5, height: 40, color: 'black' }}
                         type="submit"
                     >
                         Login
