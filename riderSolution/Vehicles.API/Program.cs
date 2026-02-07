@@ -116,6 +116,12 @@ public class Program
             {
                 options.Host = minioEndpoint.TrimEnd('/').Replace("https://", "", StringComparison.OrdinalIgnoreCase).Replace("http://", "", StringComparison.OrdinalIgnoreCase);
             }
+            // Presigned URLs must use a host the browser can reach (e.g. server IP). Set in Docker: MINIO_PUBLIC_URL=http://209.250.235.231:9000
+            var minioPublicUrl = Environment.GetEnvironmentVariable("MINIO_PUBLIC_URL");
+            if (!string.IsNullOrEmpty(minioPublicUrl))
+            {
+                options.PublicHost = minioPublicUrl.TrimEnd('/').Replace("https://", "", StringComparison.OrdinalIgnoreCase).Replace("http://", "", StringComparison.OrdinalIgnoreCase);
+            }
         });
         builder.Services.AddSingleton<MinioService>();
         

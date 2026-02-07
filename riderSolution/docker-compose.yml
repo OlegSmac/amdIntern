@@ -38,9 +38,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: "Production"
       ASPNETCORE_URLS: "http://0.0.0.0:8080"
-
-      # Внутри docker-сети MinIO доступен по имени сервиса
+      # API talks to MinIO via Docker network
       MINIO_ENDPOINT: "http://minio:9000"
+      # Presigned image URLs must use a host the browser can reach (server IP or domain)
+      MINIO_PUBLIC_URL: "http://209.250.235.231:9000"
     depends_on:
       - db
       - minio
