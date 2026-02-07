@@ -9,18 +9,37 @@ public class MinioService
 {
     private readonly IMinioClient _minioClient;
     private readonly MinioSettings _settings;
+    private bool _bucketEnsured;
 
     public MinioService(IOptions<MinioSettings> options)
     {
         _settings = options.Value;
+        
+        var host = (_settings.Host ?? "").Trim();
+        var useSsl = host.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+        var endpoint = host.Replace("https://", "", StringComparison.OrdinalIgnoreCase)
+            .Replace("http://", "", StringComparison.OrdinalIgnoreCase).TrimEnd('/');
+        
         _minioClient = new MinioClient()
-            .WithEndpoint(_settings.Host)
+            .WithEndpoint(endpoint)
             .WithCredentials(_settings.AccessKey, _settings.SecretKey)
+            .WithSSL(useSsl)
             .Build();
+    }
+
+    private async Task EnsureBucketExistsAsync(CancellationToken cancellationToken = default)
+    {
+        if (_bucketEnsured) return;
+        
+        var exists = await _minioClient.BucketExistsAsync(new BucketExistsArgs().WithBucket(_settings.Bucket), cancellationToken);
+        if (!exists) await _minioClient.MakeBucketAsync(new MakeBucketArgs().WithBucket(_settings.Bucket), cancellationToken);
+        _bucketEnsured = true;
     }
     
     public async Task<string> UploadFileAsync(IFormFile file, string folder)
     {
+        await EnsureBucketExistsAsync();
+
         var objectName = $"{folder}/{Guid.NewGuid()}_{file.FileName}";
 
         await using var stream = file.OpenReadStream();
@@ -30,7 +49,7 @@ public class MinioService
             .WithObject(objectName)
             .WithStreamData(stream)
             .WithObjectSize(file.Length)
-            .WithContentType(file.ContentType));
+            .WithContentType(file.ContentType ?? "application/octet-stream"));
 
         return objectName;
     }

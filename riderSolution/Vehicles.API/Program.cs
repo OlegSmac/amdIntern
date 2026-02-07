@@ -110,6 +110,12 @@ public class Program
             builder.Configuration.GetSection("Minio").Bind(options);
             options.AccessKey = Environment.GetEnvironmentVariable("MINIO_ACCESS_KEY") ?? options.AccessKey;
             options.SecretKey = Environment.GetEnvironmentVariable("MINIO_SECRET_KEY") ?? options.SecretKey;
+            
+            var minioEndpoint = Environment.GetEnvironmentVariable("MINIO_ENDPOINT");
+            if (!string.IsNullOrEmpty(minioEndpoint))
+            {
+                options.Host = minioEndpoint.TrimEnd('/').Replace("https://", "", StringComparison.OrdinalIgnoreCase).Replace("http://", "", StringComparison.OrdinalIgnoreCase);
+            }
         });
         builder.Services.AddSingleton<MinioService>();
         
