@@ -87,16 +87,22 @@ const AddModel = () => {
                 Send Request
             </Button>
 
-            <Snackbar
-                open={successSnackbarOpen}
-                autoHideDuration={6000}
-                onClose={() => setSuccessSnackbarOpen(false)}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-            >
-                <Alert onClose={() => setSuccessSnackbarOpen(false)} severity="success" sx={{ width: '100%' }}>
-                    Request has been sent to admin for accepting.
-                </Alert>
-            </Snackbar>
+            {successSnackbarOpen && (
+                <Box
+                    sx={{
+                        position: 'fixed',
+                        top: '50%',
+                        left: '50%',
+                        transform: 'translate(-50%, -50%)',
+                        zIndex: 1300
+                    }}
+                >
+                    <Alert severity="success">
+                        Request has been sent to admin for accepting.
+                    </Alert>
+                </Box>
+            )}
+
         </Box>
     );
 }
