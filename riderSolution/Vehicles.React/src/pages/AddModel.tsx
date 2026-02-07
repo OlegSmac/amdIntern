@@ -1,4 +1,4 @@
-import { Box, Button, TextField } from "@mui/material";
+import { Alert, Box, Button, Snackbar, TextField } from "@mui/material";
 import { useEffect, useState, type ChangeEvent } from "react";
 import axios, { axiosPrivate } from "../api/axios";
 
@@ -16,6 +16,7 @@ const AddModel = () => {
         model: "",
         year: ""
     });
+    const [successSnackbarOpen, setSuccessSnackbarOpen] = useState(false);
 
     useEffect(() => {
         const fetchCompanyName = async () => {
@@ -39,10 +40,9 @@ const AddModel = () => {
     }
 
     const handleSubmit = async () => {
-        console.log("Submit:", form);
-
         try {
-            axiosPrivate.post("api/notifications/sendAdminNotification", form);
+            await axiosPrivate.post("api/notifications/sendAdminNotification", form);
+            setSuccessSnackbarOpen(true);
         } catch (err) {
             console.log(err);
         }
@@ -86,7 +86,17 @@ const AddModel = () => {
             >
                 Send Request
             </Button>
-            
+
+            <Snackbar
+                open={successSnackbarOpen}
+                autoHideDuration={6000}
+                onClose={() => setSuccessSnackbarOpen(false)}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+            >
+                <Alert onClose={() => setSuccessSnackbarOpen(false)} severity="success" sx={{ width: '100%' }}>
+                    Request has been sent to admin for accepting.
+                </Alert>
+            </Snackbar>
         </Box>
     );
 }

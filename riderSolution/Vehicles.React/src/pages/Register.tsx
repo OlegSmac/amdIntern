@@ -4,14 +4,15 @@ import GoogleIcon from '@mui/icons-material/Google';
 import { Link, useNavigate } from 'react-router-dom';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import axios, { BASE_URL } from '../api/axios';
+import axios from '../api/axios';
 import { useAuth } from '../contexts/AuthContext';
 
 const Register = () => {
     const { login } = useAuth();
 
     const [snackbarOpen, setSnackbarOpen] = useState(false);
-    
+    const [googleSnackbarOpen, setGoogleSnackbarOpen] = useState(false);
+
     const navigate = useNavigate();
 
     const formik = useFormik({
@@ -224,9 +225,7 @@ const Register = () => {
                         variant="outlined"
                         color="secondary"
                         sx={{ mt: 2, height: 40, width: 250, background: 'white', color: 'black' }}
-                        onClick={() => {
-                            window.location.href = `${BASE_URL}/api/google/google-login?prompt=select_account`;
-                        }}
+                        onClick={() => setGoogleSnackbarOpen(true)}
                         endIcon={<GoogleIcon />}
                     >
                         Google
@@ -244,6 +243,17 @@ const Register = () => {
         >
             <Alert onClose={() => setSnackbarOpen(false)} severity="error" sx={{ width: '100%', backgroundColor: '#f05a5a', color: '#000000'}}>
                 Register failed. Please check your credentials.
+            </Alert>
+        </Snackbar>
+
+        <Snackbar
+            open={googleSnackbarOpen}
+            autoHideDuration={6000}
+            onClose={() => setGoogleSnackbarOpen(false)}
+            anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        >
+            <Alert onClose={() => setGoogleSnackbarOpen(false)} severity="info" sx={{ width: '100%' }}>
+                Currently this service doesn&apos;t work.
             </Alert>
         </Snackbar>
     </>
