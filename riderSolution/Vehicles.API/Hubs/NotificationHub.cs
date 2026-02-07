@@ -1,10 +1,13 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.SignalR;
-using Vehicles.Application.Abstractions;
 
 namespace Vehicles.API.Hubs;
 
-public class NotificationHub : Hub<INotificationSender>
+/// <summary>
+/// SignalR hub for real-time notifications. Clients join a group by their user id (from JWT).
+/// The server sends "UpdateUnreadCount" to the group to refresh the badge. SignalR runs inside the API process.
+/// </summary>
+public class NotificationHub : Hub
 {
     public override async Task OnConnectedAsync()
     {

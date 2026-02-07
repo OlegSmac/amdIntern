@@ -7,6 +7,8 @@ public interface IAdminRepository
     Task<Admin> CreateAsync(Admin admin);
 
     Task<Admin?> GetByIdAsync(string id);
+
+    Task<List<Admin>> GetAllAsync();
     
     Task RemoveAsync(string id);
     

@@ -23,44 +23,54 @@ public class SendAdminNotificationHandler : IRequestHandler<SendAdminNotificatio
 
     public async Task Handle(SendAdminNotification request, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("SendAdminNotificaiton was called");
+        _logger.LogInformation("SendAdminNotification was called");
         ArgumentNullException.ThrowIfNull(request);
 
-        var adminNotification = new AdminNotification
+        var admins = await _unitOfWork.AdminRepository.GetAllAsync();
+        if (admins.Count == 0)
         {
-            Title = "Request to add new Model.",
-            Body = $"\"{request.Company}\" sent request to add this model: {request.Brand} {request.Model} {request.Year}.",
-            AdminId = "6740eff2-9536-4074-919d-185fd61506d9",
-            Brand = request.Brand,
-            Model = request.Model,
-            Year = request.Year
-        };
-        
-        //sending SignalR notification
-        var unreadCountRequest = new PagedRequest
-        {
-            PageIndex = 0,
-            PageSize = 99,
-            ColumnNameForSorting = "",
-            SortDirection = "asc",
-            RequestFilters = new RequestFilters
-            {
-                Filters = new List<Filter>
-                {
-                    new Filter { Path = "adminId", Value = "6740eff2-9536-4074-919d-185fd61506d9" },
-                    new Filter { Path = "isRead", Value = "false" }
-                }
-            }
-        };
-
-        var resultUnreadCountRequest = await _unitOfWork.NotificationRepository.GetPagedDataAsync<AdminNotification>(unreadCountRequest);
-        int unreadCount = resultUnreadCountRequest.Items.Count;
-        await _notificationSender.SendUnreadCountAsync("6740eff2-9536-4074-919d-185fd61506d9", unreadCount + 1);
+            _logger.LogWarning("No admins found; admin notification not sent.");
+            return;
+        }
 
         await _unitOfWork.ExecuteTransactionAsync(async () =>
         {
-            _unitOfWork.PostRepository.Add<AdminNotification>(adminNotification);
+            foreach (var admin in admins)
+            {
+                var adminNotification = new AdminNotification
+                {
+                    Title = "Request to add new Model.",
+                    Body = $"\"{request.Company}\" sent request to add this model: {request.Brand} {request.Model} {request.Year}.",
+                    AdminId = admin.Id,
+                    Brand = request.Brand,
+                    Model = request.Model,
+                    Year = request.Year
+                };
+                _unitOfWork.NotificationRepository.Add<AdminNotification>(adminNotification);
+            }
             await _unitOfWork.SaveAsync();
         });
+
+        // Send SignalR unread count to each admin so their UI updates
+        foreach (var admin in admins)
+        {
+            var unreadCountRequest = new PagedRequest
+            {
+                PageIndex = 0,
+                PageSize = 99,
+                ColumnNameForSorting = "",
+                SortDirection = "asc",
+                RequestFilters = new RequestFilters
+                {
+                    Filters = new List<Filter>
+                    {
+                        new Filter { Path = "adminId", Value = admin.Id },
+                        new Filter { Path = "isRead", Value = "false" }
+                    }
+                }
+            };
+            var result = await _unitOfWork.NotificationRepository.GetPagedDataAsync<AdminNotification>(unreadCountRequest);
+            await _notificationSender.SendUnreadCountAsync(admin.Id, result.Items.Count);
+        }
     }
 }

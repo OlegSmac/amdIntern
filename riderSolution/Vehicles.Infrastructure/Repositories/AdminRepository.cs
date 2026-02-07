@@ -24,6 +24,11 @@ public class AdminRepository : IAdminRepository
         return await _context.Admins.FirstOrDefaultAsync(a => a.Id == id);
     }
 
+    public async Task<List<Admin>> GetAllAsync()
+    {
+        return await _context.Admins.ToListAsync();
+    }
+
     public async Task RemoveAsync(string id)
     {
         var toDelete = await _context.Admins.FirstOrDefaultAsync(a => a.Id == id);
