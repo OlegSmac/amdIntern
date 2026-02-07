@@ -63,7 +63,11 @@ public class VehiclesDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.Entity<Post>()
             .Navigation(p => p.Categories)
             .AutoInclude();
-        modelBuilder.Entity<Category>();
+        modelBuilder.Entity<Category>()
+            .HasData(
+                new Category { Id = 1, Name = "Car" },
+                new Category { Id = 2, Name = "Truck" },
+                new Category { Id = 3, Name = "Motorcycle" });
         
         //Favorite list description
         modelBuilder.Entity<FavoritePost>().HasKey(fl => new { fl.PostId, fl.UserId });

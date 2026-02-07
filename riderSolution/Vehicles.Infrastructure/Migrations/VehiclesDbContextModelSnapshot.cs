@@ -241,6 +241,23 @@ namespace Vehicles.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Car"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Truck"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Motorcycle"
+                        });
                 });
 
             modelBuilder.Entity("Vehicles.Domain.Posts.Models.Post", b =>

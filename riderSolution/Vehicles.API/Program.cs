@@ -20,12 +20,15 @@ using Vehicles.API.Contracts.DTOValidations.Vehicles;
 using Vehicles.API.Hubs;
 using Vehicles.Application.Requests.Auth.Commands;
 using Vehicles.Application.Requests.Notifications.Queries;
+using Microsoft.AspNetCore.Identity;
+using Vehicles.Domain.Users.Models;
+using Vehicles.Infrastructure.Data;
 
 namespace Vehicles.API;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         Env.Load();
         
@@ -46,10 +49,16 @@ public class Program
         {
             var db = scope.ServiceProvider.GetRequiredService<VehiclesDbContext>();
             db.Database.Migrate();
+
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+            var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+            await DataSeeder.SeedAdminAsync(userManager, roleManager, unitOfWork, logger);
         }
         
         Configure(app);
-        app.Run();
+        await app.RunAsync();
     }
 
     public static void ConfigureServices(WebApplicationBuilder builder)
