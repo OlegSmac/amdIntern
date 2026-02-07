@@ -91,13 +91,7 @@ const AddModel = () => {
                 open={successSnackbarOpen}
                 autoHideDuration={6000}
                 onClose={() => setSuccessSnackbarOpen(false)}
-                anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
-                sx={{
-                    position: 'fixed',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)'
-                }}
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
                 >
                 <Alert
                     onClose={() => setSuccessSnackbarOpen(false)}
