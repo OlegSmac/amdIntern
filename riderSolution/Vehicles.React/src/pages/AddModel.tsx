@@ -1,4 +1,4 @@
-import { Alert, Box, Button, TextField } from "@mui/material";
+import { Alert, Box, Button, Snackbar, TextField } from "@mui/material";
 import { useEffect, useState, type ChangeEvent } from "react";
 import axios, { axiosPrivate } from "../api/axios";
 
@@ -87,21 +87,26 @@ const AddModel = () => {
                 Send Request
             </Button>
 
-            {successSnackbarOpen && (
-                <Box
-                    sx={{
-                        position: 'fixed',
-                        top: '50%',
-                        left: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        zIndex: 1300
-                    }}
+            <Snackbar
+                open={successSnackbarOpen}
+                autoHideDuration={6000}
+                onClose={() => setSuccessSnackbarOpen(false)}
+                anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+                sx={{
+                    position: 'fixed',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)'
+                }}
                 >
-                    <Alert severity="success">
-                        Request has been sent to admin for accepting.
-                    </Alert>
-                </Box>
-            )}
+                <Alert
+                    onClose={() => setSuccessSnackbarOpen(false)}
+                    severity="success"
+                    sx={{ minWidth: 320 }}
+                >
+                    Request has been sent to admin for accepting.
+                </Alert>
+            </Snackbar>
 
         </Box>
     );
