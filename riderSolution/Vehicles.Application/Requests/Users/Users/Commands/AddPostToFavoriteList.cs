@@ -53,10 +53,12 @@ public class AddPostToFavoriteListHandler : IRequestHandler<AddPostToFavoriteLis
             var company = await _unitOfWork.CompanyRepository.GetByIdAsync(post.CompanyId);
             if (company == null) throw new KeyNotFoundException($"Company with ID {post.CompanyId} not found");
             
+            var frontendBaseUrl = Environment.GetEnvironmentVariable("FRONTEND_BASE_URL")?.TrimEnd('/') ?? "http://localhost:5173";
+            var postLink = $"{frontendBaseUrl}/post/{post.Id}";
             var companyNotification = new CompanyNotification
             {
                 Title = $"{user.ApplicationUser.UserName} added this post to favorite list!",
-                Body = $"<p>User <strong>{user.FirstName} {user.LastName}</strong> added post \"{post.Title}\" to favorite list.</p> <p><a href='http://localhost:5173/post/{post.Id}'>Click here to view the post</a></p>",
+                Body = $"<p>User <strong>{user.FirstName} {user.LastName}</strong> added post \"{post.Title}\" to favorite list.</p> <p><a href='{postLink}'>Click here to view the post</a></p>",
                 CompanyId = post.CompanyId
             };
             

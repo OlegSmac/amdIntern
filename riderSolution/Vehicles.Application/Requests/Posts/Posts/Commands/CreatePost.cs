@@ -71,10 +71,12 @@ public class CreatePostHandler : IRequestHandler<CreatePost, Post>
             {
                 foreach (var userId in subscriberUserIds)
                 {
+                    var frontendBaseUrl = Environment.GetEnvironmentVariable("FRONTEND_BASE_URL")?.TrimEnd('/') ?? "http://localhost:5173";
+                    var postLink = $"{frontendBaseUrl}/post/{post.Id}";
                     var userNotification = new UserNotification
                     {
                         Title = $"New {vehicle.Brand} vehicle was posted!",
-                        Body = $"<p>Company <strong>{company.Name}</strong> posted a new vehicle: {vehicle.Brand} {vehicle.Model} {vehicle.Year}.</p> <p><a href='http://localhost:5173/post/{post.Id}'>Click here to view the post</a></p>",
+                        Body = $"<p>Company <strong>{company.Name}</strong> posted a new vehicle: {vehicle.Brand} {vehicle.Model} {vehicle.Year}.</p> <p><a href='{postLink}'>Click here to view the post</a></p>",
                         UserId = userId
                     };
 

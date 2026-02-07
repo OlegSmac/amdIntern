@@ -42,6 +42,8 @@ services:
       MINIO_ENDPOINT: "http://minio:9000"
       # Presigned image URLs must use a host the browser can reach (server IP or domain)
       MINIO_PUBLIC_URL: "http://209.250.235.231:9000"
+      # Links in notifications (e.g. "view post") point to this frontend URL
+      FRONTEND_BASE_URL: "http://209.250.235.231:3001"
     depends_on:
       - db
       - minio
