@@ -24,26 +24,42 @@ public class CreatePostHandler : IRequestHandler<CreatePost, Post>
         _notificationSender = notificationSender;
     }
 
-    private async Task<Post> CreatePostAsync(CreatePost request, Company company, Vehicle vehicle)
+    private async Task<Post> CreatePostAsync(CreatePost request, Company company, Vehicle vehicle, List<Category> resolvedCategories)
     {
         request.Post.Company = company;
         request.Post.Vehicle = vehicle;
-        request.Post.Categories = request.Post.Categories;
-        
+        request.Post.Categories = resolvedCategories;
         return request.Post;
+    }
+
+    /// <summary>
+    /// Resolves category names to Category entities from the DB so the many-to-many is wired with tracked entities.
+    /// Skips names that don't match an existing category.
+    /// </summary>
+    private async Task<List<Category>> ResolveCategoriesAsync(IEnumerable<Category>? categoriesFromRequest)
+    {
+        if (categoriesFromRequest == null || !categoriesFromRequest.Any())
+            return new List<Category>();
+
+        var names = categoriesFromRequest.Select(c => c.Name).Where(n => !string.IsNullOrWhiteSpace(n)).Distinct().ToList();
+        if (names.Count == 0) return new List<Category>();
+
+        var resolved = await Task.WhenAll(names.Select(name => _unitOfWork.CategoryRepository.GetByNameAsync(name)));
+        return resolved.OfType<Category>().ToList();
     }
 
     public async Task<Post> Handle(CreatePost request, CancellationToken cancellationToken)
     {
         _logger.LogInformation("CreatePost was called");
         ArgumentNullException.ThrowIfNull(request);
-        
+
         Company? company = await _unitOfWork.CompanyRepository.GetByIdAsync(request.Post.CompanyId);
         Vehicle? vehicle = await _unitOfWork.VehicleRepository.GetByIdAsync<Vehicle>(request.Post.VehicleId);
-    
-        if (company is null || vehicle is null) throw new NullReferenceException("Both Company and Vehicle are required.");
+        if (company is null || vehicle is null)
+            throw new NullReferenceException("Both Company and Vehicle are required.");
 
-        Post post = await CreatePostAsync(request, company, vehicle);
+        var resolvedCategories = await ResolveCategoriesAsync(request.Post.Categories);
+        Post post = await CreatePostAsync(request, company, vehicle, resolvedCategories);
         await _unitOfWork.ExecuteTransactionAsync(async () =>
         {
             _unitOfWork.PostRepository.Add<Post>(post);
