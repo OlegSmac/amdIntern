@@ -14,7 +14,7 @@ const Footer = () => {
             }}
         >
             <Typography variant="body2" color="text.secondary" sx={{ mr: 3 }}>
-                2025 Amdaris Intern-project Vehicles Dealership. Author: Oleg Smacinih
+                {new Date().getFullYear()} - Vehicles Dealership. Authors: Oleg Smacinih, Nikita Smacinih.
             </Typography>
         </Box>
     );

@@ -7,7 +7,7 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import Badge from '@mui/material/Badge';
 import { useAuth } from '../contexts/AuthContext';
-import axios from '../api/axios';
+import axios, { BASE_URL } from '../api/axios';
 import * as signalR from '@microsoft/signalr';
 
 const Navbar = () => {
@@ -73,8 +73,9 @@ const Navbar = () => {
     useEffect(() => {
         if (!isAuthenticated || !localStorage.getItem('authToken')) return;
 
+        const hubUrl = BASE_URL ? `${BASE_URL.replace(/\/$/, '')}/hubs/notifications` : 'http://localhost:5078/hubs/notifications';
         const newConnection = new signalR.HubConnectionBuilder()
-            .withUrl('http://localhost:5078/hubs/notifications', {
+            .withUrl(hubUrl, {
                 accessTokenFactory: () => localStorage.getItem('authToken') || ''
             })
             .withAutomaticReconnect()
