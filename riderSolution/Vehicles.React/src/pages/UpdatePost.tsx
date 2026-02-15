@@ -274,7 +274,7 @@ const UpdatePost = () => {
 
     if (!form) return <Typography sx={{ mt: 20, textAlign: "center" }}>Loading post...</Typography>;
 
-    const commonFieldSx = { flex: "0 0 32.4%", maxWidth: "33%" };
+    const commonFieldSx = { flex: "0 0 32%", maxWidth: "32%" };
 
     return (
         <Paper sx={{ mt: 10, p: 4, mx: 40, backgroundColor: "#f1f1f1" }}>
