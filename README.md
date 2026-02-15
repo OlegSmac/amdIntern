@@ -6,7 +6,8 @@ http://209.250.235.231/
 <img width="1919" height="917" alt="image" src="https://github.com/user-attachments/assets/ec2119c6-dcee-444e-9d8c-f70df324675c" />
 <img width="1280" height="614" alt="image" src="https://github.com/user-attachments/assets/d9f99641-039c-48d9-b112-fa2cc9703015" />
 <img width="1902" height="912" alt="image" src="https://github.com/user-attachments/assets/a120a7be-99af-4e1b-9116-2c5928fe9e64" />
-<img width="1901" height="949" alt="476107932-dc8a85de-eae1-474b-8196-40c82a3f4c73" src="https://github.com/user-attachments/assets/605321cc-ceee-4486-8836-4fa05ac72968" />
+<img width="1901" height="949" alt="statistics" src="https://github.com/user-attachments/assets/6ed60a90-afbc-4c4a-94b2-553c08c7c1a1" />
+
 
 
 
