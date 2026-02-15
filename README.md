@@ -13,9 +13,9 @@ http://209.250.235.231/
 
 ## **User types:**
 1. Regular user 
-- Can see all vehicles from each company and add them to his favorite list.
+- Can see all vehicles (and receive ml estimated price) from each company and add them to his favorite list.
 - When a user adds a car to his favorite list, a notification is sent to a company account.
-- Can send messages to the company's email. (smtp4dev)
+- Can send messages to the company's email.
 - Can subscribe to a company to get notifications about new posts.
 
 
