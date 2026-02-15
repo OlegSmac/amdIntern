@@ -3,7 +3,7 @@ https://docs.google.com/document/d/1BKUmsS29t1UsLrGiC9WAKv-XYVYdqSzq7wBSJMniK30/
 
 
 ## **Application pages:**
-<img width="1919" height="1037" alt="Screenshot from 2025-07-27 14-43-09" src="https://github.com/user-attachments/assets/5188bb9f-1118-4d4c-bad0-5add0cb131c3" />
+<img width="1918" height="994" alt="image" src="https://github.com/user-attachments/assets/593e857d-f02b-416e-a8ae-041222abf62e" />
 <img width="1280" height="614" alt="image" src="https://github.com/user-attachments/assets/d9f99641-039c-48d9-b112-fa2cc9703015" />
 <img width="1919" height="1038" alt="Screenshot from 2025-07-27 14-44-53" src="https://github.com/user-attachments/assets/38a22288-a4ab-49cd-9e1e-aa567d8d3135" />
 <img width="1919" height="1037" alt="Screenshot from 2025-07-27 14-45-03" src="https://github.com/user-attachments/assets/dc8a85de-eae1-474b-8196-40c82a3f4c73" />
