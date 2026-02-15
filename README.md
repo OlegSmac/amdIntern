@@ -1,4 +1,3 @@
-# amdIntern
 ## **Design Document:**
 https://docs.google.com/document/d/1BKUmsS29t1UsLrGiC9WAKv-XYVYdqSzq7wBSJMniK30/edit?usp=sharing
 
