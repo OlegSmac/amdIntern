@@ -127,7 +127,7 @@ const UpdatePost = () => {
                         color: vehicle.color || "",
                         year: vehicle.year || "",
                         enginePower: vehicle.enginePower || "",
-                        mileage: vehicle.mileage || 0,
+                        mileage: vehicle.mileage ?? 0,
                         maxSpeed: vehicle.maxSpeed || "",
                         engineVolume: vehicle.engineVolume || "",
                         fuelConsumption: vehicle.fuelConsumption || "",
