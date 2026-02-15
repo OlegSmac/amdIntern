@@ -1,11 +1,10 @@
-# amdIntern
 ## **Design Document:**
 https://docs.google.com/document/d/1BKUmsS29t1UsLrGiC9WAKv-XYVYdqSzq7wBSJMniK30/edit?usp=sharing
 
 
 ## **Application pages:**
-<img width="1919" height="1037" alt="Screenshot from 2025-07-27 14-43-09" src="https://github.com/user-attachments/assets/5188bb9f-1118-4d4c-bad0-5add0cb131c3" />
-<img width="1919" height="1034" alt="Screenshot from 2025-07-27 14-44-09" src="https://github.com/user-attachments/assets/a1e87b4d-8242-48b4-be7b-516ee5331cc0" />
+<img width="1919" height="917" alt="image" src="https://github.com/user-attachments/assets/ec2119c6-dcee-444e-9d8c-f70df324675c" />
+<img width="1280" height="614" alt="image" src="https://github.com/user-attachments/assets/d9f99641-039c-48d9-b112-fa2cc9703015" />
 <img width="1919" height="1038" alt="Screenshot from 2025-07-27 14-44-53" src="https://github.com/user-attachments/assets/38a22288-a4ab-49cd-9e1e-aa567d8d3135" />
 <img width="1919" height="1037" alt="Screenshot from 2025-07-27 14-45-03" src="https://github.com/user-attachments/assets/dc8a85de-eae1-474b-8196-40c82a3f4c73" />
 
