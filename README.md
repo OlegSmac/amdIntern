@@ -1,6 +1,8 @@
 ## **Deployed application:**
 http://209.250.235.231/
 
+A web platform for buying and selling vehicles designed for both individual users and companies. The system allows users to publish vehicle listings with detailed parameters (brand, model, year, mileage, engine specifications, etc.) and browse available offers. It also includes a machine learning model that analyzes vehicle data to predict a fair market price, helping sellers set competitive prices and helping buyers evaluate listings.
+
 
 ## **Application pages:**
 <img width="1919" height="917" alt="image" src="https://github.com/user-attachments/assets/ec2119c6-dcee-444e-9d8c-f70df324675c" />
